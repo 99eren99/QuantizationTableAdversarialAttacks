@@ -32,6 +32,10 @@ class NoisedQt(A.ImageOnlyTransform):
     ):
         super().__init__(p=p)
 
+        assert qf_range[0]<=qf_range[1]
+        assert qf_range[0]<=100 and qf_range[0]>=1
+        assert qf_range[1]<=100 and qf_range[1]>=1
+
         self.subsampling = subsampling
         self.qf_range = qf_range
         self.noise_ratio = noise_ratio
