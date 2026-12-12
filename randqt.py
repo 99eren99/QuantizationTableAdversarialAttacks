@@ -36,15 +36,7 @@ class RandQt(A.ImageOnlyTransform):
             subsampling=self.subsampling,
             optimize=True,
         )
-
-        """ image.save(
-            "transformed.jpg",
-            format="JPEG",
-            qtables=[table1,table2],
-            subsampling=self.subsampling,
-            optimize=True,
-        ) """
-
+        
         buffer.seek(0)
 
         converted_image = Image.open(buffer)
@@ -60,8 +52,8 @@ class RandQt(A.ImageOnlyTransform):
     def get_transform_init_args_names(self):
         return (
             "subsampling",
-            "qf_range",
-            "noise_ratio",
+            "high",
+            "low",
         )
 
 if __name__=="__main__":
