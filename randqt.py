@@ -14,6 +14,10 @@ class RandQt(A.ImageOnlyTransform):
     ):
         super().__init__(p=p)
 
+        assert high<=255 and high>=1
+        assert low<=255 and low>=1
+        assert high>=low
+
         self.subsampling = subsampling
         self.high=high
         self.low=low
